@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5a3928">
+<title>Shiritori — Notebook Word Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-mark"><span>✎</span> NOTEBOOK GAME</div>
+    <div class="top-actions">
+      <button class="icon-btn" id="bgmBtn" title="Musik">♫</button>
+      <button class="icon-btn" id="sfxBtn" title="Efek suara">🔊</button>
+      <button class="icon-btn" id="tutorialBtn" title="Tutorial">?</button>
+      <div class="rp-pill"><span>📚</span><b id="rpBalance">0</b><small>RP</small></div>
+      <button class="icon-btn shop-icon" id="shopBtn" title="Toko">🛍</button>
+    </div>
+  </header>
+
+  <main id="lobby" class="screen lobby-screen">
+    <div class="cover-decoration deco-one">✿</div><div class="cover-decoration deco-two">✦</div>
+    <section class="title-card">
+      <div class="tape"></div>
+      <p class="eyebrow">A LITTLE WORD CHALLENGE</p>
+      <h1>Shiritori</h1>
+      <p class="subtitle">Notebook Word Game</p>
+      <div class="tiny-line"></div>
+      <p class="tagline">Sambungkan kata, kumpulkan cerita.</p>
+    </section>
+    <div class="lobby-buttons">
+      <button class="paper-button primary" id="startBtn">Mulai <span>➜</span></button>
+      <button class="paper-button secondary" id="exitBtn">Keluar game</button>
+    </div>
+    <button class="bookshelf" id="inventoryBtn" title="Inventaris">📚<small>Inventory</small></button>
+    <p class="version-note">made for curious minds ♡</p>
+  </main>
+
+  <main id="game" class="screen game-screen hidden">
+    <div class="game-header">
+      <button class="back-btn" id="pauseBtn">← <span>Jeda</span></button>
+      <div class="mode-chip" id="modeLabel">NORMAL</div>
+      <div class="timer-wrap" id="timerWrap"><span>⏳</span><b id="timerText">25</b><div class="timer-track"><i id="timerFill"></i></div></div>
+    </div>
+    <div class="game-paper">
+      <div class="paper-heading"><span>OUR WORD JOURNAL</span><span id="turnLabel">TURN 01</span></div>
+      <div class="chat-log" id="chatLog">
+        <div class="system-note">Bot akan memulai permainan. Siapkan kata terbaikmu!</div>
+      </div>
+      <div class="used-strip"><span>USED WORDS</span><span id="usedCount">0 kata</span></div>
+      <div class="input-area">
+        <button class="skill-btn" id="skillBtn" title="Kartu kemampuan">★</button>
+        <input id="wordInput" type="text" autocomplete="off" placeholder="Tulis kata di sini..." maxlength="40">
+        <button class="send-btn" id="sendBtn">Kirim ➤</button>
+      </div>
+      <div class="hint-line" id="hintLine">Ikuti suku kata terakhir dari kata bot.</div>
+    </div>
+  </main>
+
+  <main id="gameover" class="screen gameover-screen hidden">
+    <div class="gameover-note">
+      <div class="tape"></div><div class="eyebrow">END OF THIS CHAPTER</div>
+      <h2 id="overTitle">Game Selesai!</h2>
+      <p id="overReason">Waktu habis.</p>
+      <div class="score-number"><span id="sessionScore">0</span><small>RP DIDAPAT</small></div>
+      <div class="over-actions">
+        <button class="paper-button primary" id="playAgainBtn">Main Lagi ↻</button>
+        <button class="paper-button secondary" id="lobbyBtn">Kembali ke Lobi</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+  <section class="modal paper-modal" id="modalPanel" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+    <div id="modalContent"></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
